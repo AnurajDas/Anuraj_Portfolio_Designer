@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anuraj Das — Product & Visual Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100;0,200;0,300;0,400;0,600;0,700;0,900;1,300&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --cream:#FAF8F4;
+    --cream2:#F2EFE9;
+    --gold:#B8962E;
+    --gold-light:#D4AF50;
+    --gold-pale:#F5EDD2;
+    --charcoal:#1A1814;
+    --ink:#2C2A24;
+    --muted:#6B6760;
+    --rule:#DDD9D0;
+    --white:#FFFFFF;
+    --mono:'Overpass Mono',monospace;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Overpass',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-track{background:var(--cream2)}
+  ::-webkit-scrollbar-thumb{background:var(--gold)}
+
+  /* ── CURSOR DOT ── */
+  #cursor{
+    position:fixed;width:8px;height:8px;background:var(--gold);
+    border-radius:50%;pointer-events:none;z-index:9999;
+    transition:transform .15s ease;mix-blend-mode:multiply;
+  }
+  #cursor-ring{
+    position:fixed;width:32px;height:32px;border:1px solid var(--gold);
+    border-radius:50%;pointer-events:none;z-index:9998;
+    transition:transform .4s ease,opacity .3s ease;
+    transform:translate(-50%,-50%);
+  }
+
+  /* ── NAV ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.4rem 4rem;
+    background:rgba(250,248,244,0.88);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid transparent;
+    transition:border-color .4s,background .4s;
+  }
+  nav.scrolled{border-color:var(--rule)}
+  .nav-logo{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);
+  }
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;
+    transition:color .25s;position:relative;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;
+    background:var(--gold);transition:width .3s ease;
+  }
+  .nav-links a:hover{color:var(--gold)}
+  .nav-links a:hover::after{width:100%}
+
+  /* ── HERO ── */
+  #hero{
+    min-height:100vh;display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    padding:8rem 4rem 4rem;
+    position:relative;overflow:hidden;
+  }
+  .hero-bg-text{
+    position:absolute;right:-2rem;top:50%;transform:translateY(-50%);
+    font-size:22vw;font-weight:900;color:var(--cream2);
+    line-height:1;pointer-events:none;z-index:0;letter-spacing:-.03em;
+    animation:bgDrift 20s ease-in-out infinite;
+  }
+  @keyframes bgDrift{
+    0%,100%{transform:translateY(-50%) translateX(0)}
+    50%{transform:translateY(-52%) translateX(-1rem)}
+  }
+  .hero-left{position:relative;z-index:1;animation:fadeUp .9s .1s both}
+  .hero-eyebrow{
+    font-family:var(--mono);font-size:.65rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;
+    display:flex;align-items:center;gap:.8rem;
+  }
+  .hero-eyebrow::before{content:'';width:2.5rem;height:1px;background:var(--gold)}
+  h1.hero-name{
+    font-size:clamp(3.5rem,6vw,6rem);font-weight:900;
+    line-height:1;letter-spacing:-.03em;
+    color:var(--charcoal);margin-bottom:.4rem;
+  }
+  .hero-role{
+    font-size:clamp(1rem,2vw,1.5rem);font-weight:200;
+    color:var(--muted);letter-spacing:.08em;margin-bottom:2rem;
+  }
+  .hero-role span{color:var(--gold);font-weight:400}
+  .hero-bio{
+    font-size:.95rem;line-height:1.85;color:var(--muted);
+    max-width:42ch;margin-bottom:2.8rem;
+  }
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:.8rem;
+    padding:.9rem 2.2rem;border:1px solid var(--gold);
+    color:var(--gold);font-size:.75rem;letter-spacing:.15em;
+    text-transform:uppercase;text-decoration:none;
+    transition:background .25s,color .25s;
+  }
+  .hero-cta:hover{background:var(--gold);color:var(--white)}
+  .hero-right{
+    position:relative;z-index:1;display:flex;justify-content:center;
+    align-items:center;animation:fadeUp .9s .3s both;
+  }
+  .hero-img-wrap{
+    position:relative;width:420px;height:520px;
+  }
+  .hero-img-frame{
+    position:absolute;top:1.5rem;left:1.5rem;right:-1.5rem;bottom:-1.5rem;
+    border:1px solid var(--gold-light);z-index:0;
+  }
+  .hero-img-wrap img{
+    position:relative;z-index:1;width:100%;height:100%;
+    object-fit:cover;filter:grayscale(10%);
+    display:block;
+  }
+  .hero-img-wrap .hero-label{
+    position:absolute;bottom:-2.5rem;left:0;
+    font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .hero-stats{
+    position:absolute;top:2rem;right:-4rem;z-index:2;
+    display:flex;flex-direction:column;gap:1.2rem;
+  }
+  .hero-stat{
+    text-align:right;
+    animation:slideLeft .6s both;
+  }
+  .hero-stat:nth-child(2){animation-delay:.15s}
+  .hero-stat:nth-child(3){animation-delay:.3s}
+  .hero-stat .num{
+    font-size:2.2rem;font-weight:700;color:var(--charcoal);line-height:1;
+  }
+  .hero-stat .lbl{
+    font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .scroll-indicator{
+    position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:.5rem;
+    color:var(--muted);font-family:var(--mono);font-size:.6rem;
+    letter-spacing:.14em;text-transform:uppercase;z-index:10;
+  }
+  .scroll-line{
+    width:1px;height:3rem;background:linear-gradient(var(--gold),transparent);
+    animation:scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse{
+    0%,100%{opacity:1;transform:scaleY(1)}
+    50%{opacity:.4;transform:scaleY(.7)}
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap{
+    overflow:hidden;border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);padding:.9rem 0;
+    background:var(--cream2);
+  }
+  .marquee-inner{
+    display:flex;gap:3rem;white-space:nowrap;
+    animation:marquee 30s linear infinite;
+  }
+  .marquee-inner span{
+    font-family:var(--mono);font-size:.65rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);flex-shrink:0;
+  }
+  .marquee-inner .dot{color:var(--gold)}
+  @keyframes marquee{
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+
+  /* ── SECTION COMMONS ── */
+  section{padding:6rem 4rem}
+  .section-label{
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--gold);
+    display:flex;align-items:center;gap:.8rem;margin-bottom:1.6rem;
+  }
+  .section-label::before{content:'';width:2rem;height:1px;background:var(--gold)}
+  h2.section-title{
+    font-size:clamp(2.2rem,4vw,3.5rem);font-weight:800;
+    color:var(--charcoal);letter-spacing:-.025em;line-height:1.05;
+    margin-bottom:1rem;
+  }
+  .title-line{color:var(--gold)}
+  hr.rule{border:none;border-top:1px solid var(--rule);margin:1rem 0 3rem}
+
+  /* ── ABOUT ── */
+  #about{background:var(--white)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+  .about-img-wrap{
+    position:relative;height:540px;
+    animation:fadeUp .7s .1s both;
+  }
+  .about-img-wrap img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    filter:grayscale(15%);
+  }
+  .about-img-accent{
+    position:absolute;bottom:-1.5rem;right:-1.5rem;
+    width:60%;height:40%;border:1px solid var(--gold-light);
+    z-index:-1;
+  }
+  .about-text{animation:fadeUp .7s .25s both}
+  .about-text p{
+    font-size:1rem;line-height:1.95;color:var(--muted);margin-bottom:1.4rem;
+  }
+  .about-text strong{color:var(--ink);font-weight:600}
+  .about-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+  .tag{
+    padding:.35rem .9rem;border:1px solid var(--rule);
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);
+    transition:border-color .25s,color .25s;
+  }
+  .tag:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ── SKILLS ── */
+  #skills{background:var(--cream)}
+  .skills-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3.5rem}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .skill-group{
+    background:var(--white);
+    border:1px solid var(--rule);
+    padding:2rem;
+    transition:border-color .3s,transform .3s;
+    opacity:0;transform:translateY(20px);
+    transition:opacity .5s,transform .5s,border-color .3s;
+  }
+  .skill-group.visible{opacity:1;transform:translateY(0)}
+  .skill-group:hover{border-color:var(--gold)}
+  .skill-group-title{
+    font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;
+  }
+  .skill-item{margin-bottom:1.1rem}
+  .skill-name{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.85rem;color:var(--ink);margin-bottom:.4rem;
+  }
+  .skill-pct{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .skill-bar{height:1px;background:var(--rule);position:relative;overflow:hidden}
+  .skill-fill{
+    position:absolute;top:0;left:0;height:100%;background:var(--gold);
+    width:0;transition:width 1.2s cubic-bezier(.25,.46,.45,.94);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience{background:var(--cream2)}
+  .timeline{position:relative;padding-left:3rem;margin-top:3rem}
+  .timeline::before{
+    content:'';position:absolute;left:.75rem;top:0;bottom:0;
+    width:1px;background:var(--rule);
+  }
+  .timeline-item{
+    position:relative;margin-bottom:3rem;
+    opacity:0;transform:translateX(-20px);
+    transition:opacity .5s,transform .5s;
+  }
+  .timeline-item.visible{opacity:1;transform:translateX(0)}
+  .timeline-dot{
+    position:absolute;left:-2.35rem;top:.25rem;
+    width:.6rem;height:.6rem;border-radius:50%;
+    background:var(--cream2);border:1px solid var(--gold);
+    transition:background .3s;
+  }
+  .timeline-item:hover .timeline-dot{background:var(--gold)}
+  .timeline-date{
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;
+  }
+  .timeline-role{font-size:1.1rem;font-weight:700;color:var(--charcoal);margin-bottom:.2rem}
+  .timeline-company{
+    font-size:.85rem;color:var(--muted);margin-bottom:.8rem;
+    font-style:italic;
+  }
+  .timeline-list{list-style:none}
+  .timeline-list li{
+    font-size:.88rem;color:var(--muted);line-height:1.7;
+    padding-left:1rem;position:relative;margin-bottom:.25rem;
+  }
+  .timeline-list li::before{
+    content:'—';position:absolute;left:0;color:var(--gold);
+  }
+
+  /* ── PROCESS ── */
+  #process{background:var(--charcoal)}
+  #process .section-label{color:var(--gold-light)}
+  #process .section-label::before{background:var(--gold-light)}
+  #process h2.section-title{color:var(--white)}
+  #process hr.rule{border-color:rgba(255,255,255,.1)}
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:3rem}
+  .process-step{
+    padding:2.5rem 2rem;border-right:1px solid rgba(255,255,255,.08);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    opacity:0;transform:translateY(20px);
+    transition:opacity .5s,transform .5s,background .3s;
+  }
+  .process-step:nth-child(n+5){border-bottom:none}
+  .process-step:nth-child(4n){border-right:none}
+  .process-step.visible{opacity:1;transform:translateY(0)}
+  .process-step:hover{background:rgba(255,255,255,.04)}
+  .process-num{
+    font-family:var(--mono);font-size:2.5rem;font-weight:100;
+    color:rgba(184,150,46,.3);line-height:1;margin-bottom:1.2rem;
+  }
+  .process-phase{
+    font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gold-light);margin-bottom:.5rem;
+  }
+  .process-title{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:.8rem}
+  .process-desc{font-size:.82rem;line-height:1.75;color:rgba(255,255,255,.45)}
+  .process-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+  .process-tag{
+    font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;
+    text-transform:uppercase;padding:.2rem .6rem;
+    border:1px solid rgba(184,150,46,.25);color:rgba(184,150,46,.6);
+  }
+
+  /* ── PROJECTS ── */
+  #projects{background:var(--white)}
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:3rem;background:var(--rule)}
+  .project-card{
+    background:var(--white);padding:3rem;
+    display:flex;flex-direction:column;
+    transition:background .3s;position:relative;overflow:hidden;
+    opacity:0;transform:translateY(20px);
+    transition:opacity .5s,transform .5s,background .3s;
+  }
+  .project-card.visible{opacity:1;transform:translateY(0)}
+  .project-card:hover{background:var(--cream)}
+  .project-card:hover .project-img img{transform:scale(1.04)}
+  .project-img{
+    width:100%;aspect-ratio:16/9;overflow:hidden;margin-bottom:2rem;
+    border:1px solid var(--rule);
+  }
+  .project-img img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s ease;
+  }
+  .project-num{
+    font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;
+    color:var(--gold);margin-bottom:.6rem;
+  }
+  .project-type{
+    font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;
+  }
+  .project-name{font-size:1.3rem;font-weight:700;color:var(--charcoal);margin-bottom:.8rem}
+  .project-desc{font-size:.85rem;line-height:1.75;color:var(--muted);margin-bottom:1.5rem;flex:1}
+  .project-tech{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
+  .tech-tag{
+    font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;
+    text-transform:uppercase;padding:.25rem .7rem;
+    background:var(--gold-pale);color:var(--gold);
+  }
+  .project-link{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);text-decoration:none;
+    border-bottom:1px solid var(--gold);padding-bottom:.2rem;
+    transition:gap .25s;
+  }
+  .project-link:hover{gap:1.2rem}
+
+  /* ── FEATURED PROJECT ── */
+  .project-card.featured{grid-column:span 2;flex-direction:row;gap:3rem;align-items:center}
+  .project-card.featured .project-img{width:50%;aspect-ratio:auto;height:360px;flex-shrink:0}
+  .project-card.featured .project-content{flex:1}
+
+  /* ── CONTACT ── */
+  #contact{background:var(--charcoal);text-align:center}
+  #contact .section-label{justify-content:center}
+  #contact .section-label::before{display:none}
+  #contact h2.section-title{color:var(--white);text-align:center}
+  .contact-tagline{
+    font-size:1rem;color:rgba(255,255,255,.45);
+    margin:0 auto 4rem;max-width:50ch;font-weight:200;letter-spacing:.05em;
+  }
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);margin-top:3rem;max-width:960px;margin-left:auto;margin-right:auto}
+  .contact-item{
+    background:var(--charcoal);padding:2.5rem 2rem;
+    text-align:center;
+    transition:background .3s;
+    opacity:0;transform:translateY(16px);
+    transition:opacity .5s,transform .5s,background .3s;
+  }
+  .contact-item.visible{opacity:1;transform:translateY(0)}
+  .contact-item:hover{background:#221F1A}
+  .contact-icon{
+    width:3rem;height:3rem;border:1px solid rgba(184,150,46,.3);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 1.2rem;
+    transition:border-color .3s;
+  }
+  .contact-item:hover .contact-icon{border-color:var(--gold)}
+  .contact-icon svg{width:1.2rem;height:1.2rem;stroke:var(--gold);fill:none;stroke-width:1.5}
+  .contact-type{
+    font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.6rem;
+  }
+  .contact-value{
+    font-size:.85rem;color:rgba(255,255,255,.75);
+    text-decoration:none;display:block;line-height:1.5;
+    transition:color .25s;word-break:break-word;
+  }
+  .contact-value:hover{color:var(--gold)}
+
+  /* ── FOOTER ── */
+  footer{
+    background:var(--charcoal);border-top:1px solid rgba(255,255,255,.06);
+    padding:2rem 4rem;display:flex;align-items:center;
+    justify-content:space-between;
+  }
+  footer p{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;color:rgba(255,255,255,.25)}
+  .footer-logo{
+    font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--gold);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(2.5rem)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes slideLeft{
+    from{opacity:0;transform:translateX(2rem)}
+    to{opacity:1;transform:translateX(0)}
+  }
+
+  /* ── GOLD LINE DIVIDER ── */
+  .gold-rule{
+    border:none;width:3rem;height:1px;
+    background:var(--gold);margin:2.5rem 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:1024px){
+    #hero{grid-template-columns:1fr;gap:3rem;padding-top:7rem}
+    .hero-right{justify-content:flex-start}
+    .hero-img-wrap{width:100%;max-width:380px;height:460px}
+    .hero-stats{right:auto;left:0;top:auto;bottom:-4rem;flex-direction:row}
+    .skills-grid{grid-template-columns:1fr 1fr}
+    .process-grid{grid-template-columns:repeat(2,1fr)}
+    .process-step:nth-child(n+5){border-bottom:1px solid rgba(255,255,255,.08)}
+    .process-step:nth-child(2n){border-right:none}
+    .process-step:nth-child(7),.process-step:nth-child(8){border-bottom:none}
+    .project-card.featured{flex-direction:column}
+    .project-card.featured .project-img{width:100%;height:auto;aspect-ratio:16/9}
+    .contact-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr}
+    .projects-grid{grid-template-columns:1fr}
+    .project-card.featured{grid-column:span 1}
+  }
+  @media(max-width:640px){
+    section{padding:4rem 1.5rem}
+    nav{padding:1.2rem 1.5rem}
+    .skills-grid{grid-template-columns:1fr}
+    .process-grid{grid-template-columns:1fr}
+    .process-step{border-right:none}
+    .contact-grid{grid-template-columns:1fr 1fr}
+    footer{flex-direction:column;gap:.8rem;text-align:center}
+  }
+
+  /* ── PAGE LOADER ── */
+  #loader{
+    position:fixed;inset:0;background:var(--charcoal);z-index:9999;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;
+    transition:opacity .6s ease;
+  }
+  #loader.done{opacity:0;pointer-events:none}
+  .loader-name{
+    font-family:'Overpass',sans-serif;font-size:1.5rem;font-weight:900;
+    letter-spacing:.08em;color:var(--white);
+  }
+  .loader-bar{width:160px;height:1px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+  .loader-bar::after{
+    content:'';position:absolute;left:0;top:0;height:100%;background:var(--gold);
+    animation:load 1.4s ease forwards;
+  }
+  @keyframes load{from{width:0}to{width:100%}}
+  .loader-label{
+    font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;
+    text-transform:uppercase;color:rgba(255,255,255,.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">ANURAJ DAS</div>
+  <div class="loader-bar"></div>
+  <div class="loader-label">Portfolio 2026</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">AD — Portfolio 2026</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Journey</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">AD</div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Product &amp; Visual Designer</div>
+    <h1 class="hero-name">ANURAJ<br/>DAS</h1>
+    <p class="hero-role">UI/UX · <span>Brand Identity</span> · Graphic Design</p>
+    <p class="hero-bio">A multi-disciplinary designer from Kolkata blending creative instinct with engineering logic. B.Tech in Computer Science — fluent in both design and code.</p>
+    <a href="#projects" class="hero-cta">
+      View Selected Work
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M2 7h10M7 2l5 5-5 5"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <div class="hero-img-frame"></div>
+      <img src="Working Img.png" alt="Anuraj Das — Product & Visual Designer"/>
+      <p class="hero-label">Kolkata, West Bengal — India</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" data-count="2">0</div>
+          <div class="lbl">Years Active</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="15">0</div>
+          <div class="lbl">Tools Mastered</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="10">0</div>
+          <div class="lbl">Global Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Figma</span><span class="dot">◆</span>
+    <span>Framer</span><span class="dot">◆</span>
+    <span>Adobe Photoshop</span><span class="dot">◆</span>
+    <span>Adobe Illustrator</span><span class="dot">◆</span>
+    <span>Adobe Premiere Pro</span><span class="dot">◆</span>
+    <span>UX Research</span><span class="dot">◆</span>
+    <span>Brand Identity</span><span class="dot">◆</span>
+    <span>Prototyping</span><span class="dot">◆</span>
+    <span>HTML / CSS / JS</span><span class="dot">◆</span>
+    <span>AI Video Generation</span><span class="dot">◆</span>
+    <span>Prompt Engineering</span><span class="dot">◆</span>
+    <span>SEO</span><span class="dot">◆</span>
+    <span>Workflow Automation</span><span class="dot">◆</span>
+    <span>Klaviyo</span><span class="dot">◆</span>
+    <!-- duplicate for seamless loop -->
+    <span>Figma</span><span class="dot">◆</span>
+    <span>Framer</span><span class="dot">◆</span>
+    <span>Adobe Photoshop</span><span class="dot">◆</span>
+    <span>Adobe Illustrator</span><span class="dot">◆</span>
+    <span>Adobe Premiere Pro</span><span class="dot">◆</span>
+    <span>UX Research</span><span class="dot">◆</span>
+    <span>Brand Identity</span><span class="dot">◆</span>
+    <span>Prototyping</span><span class="dot">◆</span>
+    <span>HTML / CSS / JS</span><span class="dot">◆</span>
+    <span>AI Video Generation</span><span class="dot">◆</span>
+    <span>Prompt Engineering</span><span class="dot">◆</span>
+    <span>SEO</span><span class="dot">◆</span>
+    <span>Workflow Automation</span><span class="dot">◆</span>
+    <span>Klaviyo</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">000 — The Person</div>
+  <h2 class="section-title">Meet the Designer<br/><span class="title-line">Behind the Work</span></h2>
+  <hr class="rule"/>
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="about me img 2.png" alt="Anuraj Das"/>
+      <div class="about-img-accent"></div>
+    </div>
+    <div class="about-text">
+      <p>Hey, I'm <strong>Anuraj Das</strong> — a Product &amp; Visual Designer from Kolkata who lives at the intersection of aesthetics and function.</p>
+      <p>I hold a <strong>B.Tech in Computer Science</strong>, which means I'm as comfortable reading code as I am crafting pixel-perfect interfaces. My toolkit spans the full design spectrum — from early-stage wireframing and UX research, all the way to visual branding, motion, and AI-powered workflows.</p>
+      <p>I also know my way around <strong>HTML, CSS &amp; JS</strong> — which makes developer handoffs effortless. Currently designing for <strong>Conversion Pro LLP</strong> and contributing part-time at <strong>DSE Infotech</strong> — crafting experiences that drive real results.</p>
+      <hr class="gold-rule"/>
+      <div class="about-tags">
+        <span class="tag">Strategic Thinker</span>
+        <span class="tag">Fast Prototyper</span>
+        <span class="tag">Visual Storyteller</span>
+        <span class="tag">AI-Native</span>
+        <span class="tag">Dev-Friendly</span>
+        <span class="tag">Global Clients</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">002 — Toolkit</div>
+  <h2 class="section-title">Tools &amp; <span class="title-line">Powers</span></h2>
+  <hr class="rule"/>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Design &amp; Prototyping</div>
+      <div class="skill-item"><div class="skill-name"><span>Figma</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Framer</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-w="82"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Wireframing</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Prototyping</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-w="88"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>UX Research</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-w="82"></div></div></div>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:.1s">
+      <div class="skill-group-title">Visual, Graphic &amp; Video</div>
+      <div class="skill-item"><div class="skill-name"><span>Adobe Photoshop</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-w="90"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Adobe Illustrator</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Adobe Premiere Pro</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Canva</span><span class="skill-pct">95%</span></div><div class="skill-bar"><div class="skill-fill" data-w="95"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Video Editing</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-w="78"></div></div></div>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:.2s">
+      <div class="skill-group-title">Dev, Marketing &amp; AI</div>
+      <div class="skill-item"><div class="skill-name"><span>HTML / CSS / JS</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>SEO</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Prompt Engineering</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-w="88"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>AI Video Generation</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-w="82"></div></div></div>
+      <div class="skill-item"><div class="skill-name"><span>Workflow Automation</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-w="78"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">004 — Journey</div>
+  <h2 class="section-title">Career <span class="title-line">Timeline</span></h2>
+  <hr class="rule"/>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Dec 2025 — Present · Part-Time</div>
+      <div class="timeline-role">UI/UX Designer</div>
+      <div class="timeline-company">DSE Infotech</div>
+      <ul class="timeline-list">
+        <li>Designing user interfaces for web &amp; mobile products</li>
+        <li>Collaborating on wireframes, user flows &amp; high-fidelity mockups</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal" style="transition-delay:.1s">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Oct 2025 — Present</div>
+      <div class="timeline-role">Graphic Designer</div>
+      <div class="timeline-company">Conversion Pro LLP</div>
+      <ul class="timeline-list">
+        <li>Directing visual strategy for global digital marketing campaigns</li>
+        <li>Maintaining brand standards across social media &amp; B2B deliverables</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal" style="transition-delay:.2s">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Aug 2025 — Oct 2025</div>
+      <div class="timeline-role">UI/UX Designer (Intern)</div>
+      <div class="timeline-company">IAF</div>
+      <ul class="timeline-list">
+        <li>Conducted user research &amp; wireframed complex platforms</li>
+        <li>Built high-fidelity prototypes using Figma</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal" style="transition-delay:.3s">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jan 2025 — Sep 2025</div>
+      <div class="timeline-role">UI/UX Designer</div>
+      <div class="timeline-company">Freelancer.com</div>
+      <ul class="timeline-list">
+        <li>End-to-end UI/UX for diverse international clients</li>
+        <li>Rapid prototyping to iterate on user flows &amp; high-fidelity designs</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal" style="transition-delay:.4s">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">June 2026</div>
+      <div class="timeline-role">B.Tech CSE</div>
+      <div class="timeline-company">Adamas University</div>
+      <ul class="timeline-list">
+        <li>Computer Science Engineering</li>
+        <li>Bridging design thinking with technical execution</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">005 — Process</div>
+  <h2 class="section-title">My Design <span class="title-line">Roadmap</span></h2>
+  <hr class="rule"/>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="process-num">01</div>
+      <div class="process-phase">Phase 01 — Research</div>
+      <div class="process-title">Discover &amp; Audit</div>
+      <div class="process-desc">Deep dive into user needs, business goals &amp; market context. Stakeholder interviews, competitor audits &amp; analytics review.</div>
+      <div class="process-tags"><span class="process-tag">User Research</span><span class="process-tag">Interviews</span><span class="process-tag">Analytics</span></div>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.08s">
+      <div class="process-num">02</div>
+      <div class="process-phase">Phase 02 — Mapping</div>
+      <div class="process-title">Workflow &amp; Wireframing</div>
+      <div class="process-desc">Translating data directly into layout flowcharts, conceptual screen splits, and structural low-fidelity blueprints.</div>
+      <div class="process-tags"><span class="process-tag">Personas</span><span class="process-tag">Journey Map</span><span class="process-tag">IA</span></div>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.16s">
+      <div class="process-num">03</div>
+      <div class="process-phase">Phase 03 — Creation</div>
+      <div class="process-title">Visual Design Architecture</div>
+      <div class="process-desc">Constructing complete mock-ups and customised brand styling components in Figma using unified style frameworks.</div>
+      <div class="process-tags"><span class="process-tag">High-Fi UI</span><span class="process-tag">Design System</span><span class="process-tag">Branding</span></div>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.24s">
+      <div class="process-num">04</div>
+      <div class="process-phase">Phase 04 — Motion</div>
+      <div class="process-title">Prototyping &amp; Interaction</div>
+      <div class="process-desc">Wiring fluid interactive links, micro-interactions, and component variants to validate look, feel and transition behaviour.</div>
+      <div class="process-tags"><span class="process-tag">Framer</span><span class="process-tag">Usability Test</span><span class="process-tag">A/B Testing</span></div>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.32s">
+      <div class="process-num">05</div>
+      <div class="process-phase">Phase 05 — Assembly</div>
+      <div class="process-title">Frontend Realization</div>
+      <div class="process-desc">Deploying semantic HTML5, clean CSS grids, and performance-tuned scripts to convert designs into clean code.</div>
+      <div class="process-tags"><span class="process-tag">HTML/CSS/JS</span><span class="process-tag">Dev Handoff</span><span class="process-tag">QA</span></div>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.4s">
+      <div class="process-num">06</div>
+      <div class="process-phase">Phase 06 — Validation</div>
+      <div class="process-title">Test &amp; Iterate</div>
+      <div class="process-desc">Real-user testing, heatmap analysis and iterative loops until the experience is airtight and conversion-ready.</div>
+      <div class="process-tags"><span class="process-tag">Testing</span><span class="process-tag">Analytics</span><span class="process-tag">Iteration</span></div>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.48s">
+      <div class="process-num">07</div>
+      <div class="process-phase">Phase 07 — Launch</div>
+      <div class="process-title">Deliver &amp; Monitor</div>
+      <div class="process-desc">Dev-ready handoff, documentation &amp; post-launch monitoring. The design ships — and the cycle begins again with fresh data.</div>
+      <div class="process-tags"><span class="process-tag">Handoff</span><span class="process-tag">Docs</span><span class="process-tag">Post-launch</span></div>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.56s">
+      <div class="process-num">∞</div>
+      <div class="process-phase">Always</div>
+      <div class="process-title">Curiosity Level</div>
+      <div class="process-desc">Design is never done. Every shipped product is a question waiting for a better answer. That's the job — and I love it.</div>
+      <div class="process-tags"><span class="process-tag">Growth</span><span class="process-tag">Learning</span><span class="process-tag">Craft</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">006 — Work</div>
+  <h2 class="section-title">Selected <span class="title-line">Projects</span></h2>
+  <hr class="rule"/>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-img"><img src="Hotel_Project_img.png" alt="Veloria Hotel Project"/></div>
+      <div class="project-num">01</div>
+      <div class="project-type">Brand Identity</div>
+      <div class="project-name">Veloria Hotel — Luxury Stays</div>
+      <div class="project-desc">A premium hotel website featuring a full booking experience, room showcase, and immersive luxury aesthetic. Built with clean HTML/CSS and smooth interactions.</div>
+      <div class="project-tech"><span class="tech-tag">Figma</span><span class="tech-tag">Branding</span><span class="tech-tag">UI Design</span></div>
+      <a href="https://anurajdas.github.io/Velora_Hotel/" class="project-link" target="_blank">
+        View Project
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="project-card reveal" style="transition-delay:.1s">
+      <div class="project-img"><img src="Ovr_Sound_img.png" alt="OVRSOUND Project"/></div>
+      <div class="project-num">02</div>
+      <div class="project-type">UI/UX Design</div>
+      <div class="project-name">OVRSOUND — Headphones That Break Reality</div>
+      <div class="project-desc">A bold, edgy product landing page for a futuristic headphone brand. Features animated stats, product showcase, and a high-energy aesthetic built for Gen Z audiences.</div>
+      <div class="project-tech"><span class="tech-tag">UX Research</span><span class="tech-tag">Prototyping</span><span class="tech-tag">Framer</span></div>
+      <a href="https://anurajdas.github.io/OVR_SOUND/" class="project-link" target="_blank">
+        View Project
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="project-card reveal" style="transition-delay:.2s">
+      <div class="project-img"><img src="Veriton_Mockup_Img.png" alt="Veriton Technical Solutions"/></div>
+      <div class="project-num">03</div>
+      <div class="project-type">B2B Web Design</div>
+      <div class="project-name">Veriton Technical Solutions — Corporate Website</div>
+      <div class="project-desc">A professional B2B corporate website for an industrial solutions company. Covers services, vision, and lead generation with a clean, trust-driven design tailored for enterprise clients.</div>
+      <div class="project-tech"><span class="tech-tag">Video Editing</span><span class="tech-tag">AI Generation</span><span class="tech-tag">Campaign</span></div>
+      <a href="https://anurajdas.github.io/B2B_Veriton/" class="project-link" target="_blank">
+        View Project
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img"><img src="graphic work.png" alt="Veloria Hotel Project"/></div>
+      <div class="project-num">>04 — Featured</div>
+      <div class="project-type">>Graphics, Motion &amp; Campaign Creatives</div>
+      <div class="project-name">End-to-End Creative Suite</div>
+      <div class="project-desc">A collection of posters, banners, social media creatives, brand collaterals, promotional videos, motion graphics, email templates, and end-to-end campaign creatives — crafted with strong visual hierarchy and consistent brand identity across every platform.</div>
+      <div class="project-tech"><span class="tech-tag">Figma</span><span class="tech-tag">Branding</span><span class="tech-tag">UI Design</span></div>
+      <a href="https://drive.google.com/drive/folders/11wu2L6hpF8E0_nparhx2wDSoen969N_s?usp=sharing" class="project-link" target="_blank">
+        View Project
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+      </a>
+    </div>
+    <!-- <div class="project-card featured reveal" style="transition-delay:.3s">
+      <div class="project-img"><img src="graphic work.png" alt="Graphics, Motion & Campaign Creatives"/></div>
+      <div class="project-content">
+        <div class="project-num">04 — Featured</div>
+        <div class="project-type">Graphics, Motion &amp; Campaign Creatives</div>
+        <div class="project-name">End-to-End Creative Suite</div>
+        <div class="project-desc">A collection of posters, banners, social media creatives, brand collaterals, promotional videos, motion graphics, email templates, and end-to-end campaign creatives — crafted with strong visual hierarchy and consistent brand identity across every platform.</div>
+        <div class="project-tech"><span class="tech-tag">Campaign Design</span><span class="tech-tag">Full Case Study</span><span class="tech-tag">End-to-End Design</span></div>
+        <a href="https://drive.google.com/drive/folders/11wu2L6hpF8E0_nparhx2wDSoen969N_s?usp=sharing" class="project-link" target="_blank">
+          View Case Study
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div> -->
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">006 — Connect</div>
+  <h2 class="section-title">Let's Build<br/><span class="title-line">Something</span></h2>
+  <p class="contact-tagline">Available for freelance projects, full-time roles, and creative collaborations. Reach out — let's make something great.</p>
+  <div class="contact-grid">
+    <a href="mailto:anurajdas71@gmail.com" class="contact-item reveal" style="text-decoration:none">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      </div>
+      <div class="contact-type">Email</div>
+      <span class="contact-value">anurajdas71@gmail.com</span>
+    </a>
+    <a href="tel:+919351899916" class="contact-item reveal" style="text-decoration:none;transition-delay:.1s">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.7 12.5a19.79 19.79 0 0 1-3-8.63A2 2 0 0 1 3.7 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.67a16 16 0 0 0 6 6l1.03-1.03a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      <div class="contact-type">Phone</div>
+      <span class="contact-value">+91 93518 99916</span>
+    </a>
+    <a href="www.linkedin.com/in/anurajdas-designer" target="_blank" class="contact-item reveal" style="text-decoration:none;transition-delay:.2s">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div class="contact-type">LinkedIn</div>
+      <span class="contact-value">www.linkedin.com/in/anurajdas-designer</span>
+    </a>
+    <div class="contact-item reveal" style="transition-delay:.3s">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="contact-type">Location</div>
+      <span class="contact-value">Kolkata, West Bengal — India</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AD — 2026</div>
+  <p>© 2026 Anuraj Das. Designed with intention.</p>
+  <p>Kolkata · India</p>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('done');
+    setTimeout(()=>document.getElementById('loader').remove(),700);
+  },1500);
+});
+
+// Custom cursor
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.transform=`translate(${mx-4}px,${my-4}px)`;
+});
+(function lerp(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.transform=`translate(${rx-16}px,${ry-16}px)`;
+  requestAnimationFrame(lerp);
+})();
+document.querySelectorAll('a,button,.project-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform+=' scale(2.5)';ring.style.opacity='.4'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform=cur.style.transform.replace(' scale(2.5)','');ring.style.opacity='1'});
+});
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Counter animation (hero stats)
+function animateCount(el){
+  const target=parseInt(el.dataset.count);
+  let start=0;
+  const step=()=>{
+    start+=1;
+    el.textContent=(start<10?'0':'')+start+(target>=15?'+':'+');
+    if(start<target)setTimeout(step,60);
+  };
+  step();
+}
+const counters=document.querySelectorAll('[data-count]');
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){animateCount(e.target);cObs.unobserve(e.target)}});
+},{threshold:.5});
+counters.forEach(c=>cObs.observe(c));
+
+// Reveal on scroll
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Animate skill bars
+      e.target.querySelectorAll('.skill-fill').forEach(b=>{
+        b.style.width=b.dataset.w+'%';
+      });
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.skill-group,.timeline-item,.process-step,.project-card,.contact-item').forEach(el=>{
+  el.classList.add('reveal');
+  revealObs.observe(el);
+});
+
+// Parallax on hero bg text
+const bgText=document.querySelector('.hero-bg-text');
+window.addEventListener('scroll',()=>{
+  if(bgText)bgText.style.transform=`translateY(calc(-50% + ${window.scrollY*.12}px))`;
+});
+</script>
+</body>
+</html>
